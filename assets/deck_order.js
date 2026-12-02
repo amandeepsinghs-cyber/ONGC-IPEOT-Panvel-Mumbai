@@ -34,7 +34,6 @@ window.DECK_ORDER = [
   { act: 'Scale',       src: 'DD',  title: 'Agentic Transformation Across Workforce & Workflows', path: 'working_deck/persona_map.html' },
   { act: 'Scale',       src: 'CMD', title: 'A portfolio of AI agents: Gemini Enterprise',         path: 'cmd_meeting/deck/working_deck/pages/page_03.html' },
   { act: 'Scale',       src: 'DD',  title: 'Horses for courses: how agents are built',          path: 'working_deck/build/page_01_build.html' },
-  { act: 'Scale',       src: 'CMD', title: 'Your workforce leading a squad of AI agents (+ well-log digitiser)', path: 'cmd_meeting/deck/working_deck/pages/page_04.html' },
 
   // ── Act 5 · How ──────────────────────────────────────────────────────────
   { act: 'How',         src: 'DD',  title: 'Architecture',                                        path: 'working_deck/build/page_02_architecture.html' },
@@ -52,6 +51,7 @@ window.DECK_ORDER = [
   // ── Appendix ─────────────────────────────────────────────────────────────
   { act: 'Appendix',    src: 'CMD', title: 'Numbers behind the story (sources)',                  path: 'cmd_meeting/deck/working_deck/pages/page_08.html' },
   { act: 'Appendix',    src: 'CMD', title: 'AI Impact Accelerator (CMD version of the ask)',      path: 'cmd_meeting/deck/working_deck/pages/page_07.html' },
+  { act: 'Appendix',    src: 'CMD', title: 'Your workforce leading a squad of AI agents (+ well-log digitiser)', path: 'cmd_meeting/deck/working_deck/pages/page_04.html' },
 ];
 
 /* Slides kept out of the running order because the Digital Day deck already

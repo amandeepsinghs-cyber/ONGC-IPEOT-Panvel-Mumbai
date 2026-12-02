@@ -3,7 +3,7 @@
  *
  * Loaded (after deck_order.js) by every slide in window.DECK_ORDER. It:
  *   1. finds where the current slide sits in DECK_ORDER;
- *   2. shows ONE navigation bar, identical on every slide (bottom-right):
+ *   2. shows the SAME navigation bar twice on every slide (top-right and bottom-right):
  *        ☰ All slides · ◀ Prev · NN / TOTAL · Next ▶
  *   3. hides each source deck's own Prev / Next controls (Digital Day top-bar buttons and
  *      bottom dock, CMD corner HUD, persona-map buttons, title-slide HUD), keeping
@@ -49,24 +49,37 @@
     /* CMD corner HUD, DD bottom dock, DD title-slide HUD */
     'nav.hud, aside.floating-dock, .hud-controls { display: none !important; }',
     /* DD top bar: hide Prev / count / Next / All Slides, keep brand + theme toggle */
-    'header.executive-top-nav nav > a, header.executive-top-nav nav > span { display: none !important; }',
+    'header.executive-top-nav nav:not(.mnav) > a, header.executive-top-nav nav:not(.mnav) > span { display: none !important; }',
     /* Persona map top bar: same rule */
     '.mast-nav a.mast-btn, .mast-nav .mast-count, .mast-nav .mast-cta { display: none !important; }',
-    /* The one master bar */
-    '#mnav { position: fixed; right: 22px; bottom: 18px; z-index: 2147483000; display: flex; align-items: center; gap: 4px;',
+    /* The master bars: identical pill at the top and at the bottom of every slide */
+    '.mnav { display: flex; align-items: center; gap: 4px;',
     '  padding: 5px; border-radius: 999px; background: rgba(255,255,255,.96); border: 1px solid rgba(32,33,36,.12);',
     '  box-shadow: 0 6px 22px rgba(32,33,36,.18); font: 600 13px/1 "Google Sans", "Google Sans Text", Roboto, system-ui, sans-serif; }',
-    '#mnav a, #mnav span { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px;',
+    '#mnav { position: fixed; right: 22px; bottom: 18px; z-index: 2147483000; }',
+    '#mnav-top.mn-fixed { position: fixed; right: 22px; top: 14px; z-index: 2147483000; }',
+    '#mnav-top.mn-inline { margin-left: 8px; box-shadow: none; }',
+    /* CMD slides: move the section label next to the logos so the top bar has room */
+    '.top .sp { display: none !important; } .top .sec { margin-left: 28px; margin-right: auto; }',
+    '.mnav a, .mnav span { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px;',
     '  color: #3c4043; text-decoration: none; white-space: nowrap; }',
-    '#mnav a:hover { background: #f1f3f4; }',
-    '#mnav .mn-count { font: 700 12.5px/1 "Roboto Mono", "JetBrains Mono", ui-monospace, monospace; color: #1a73e8; padding: 0 8px; }',
-    '#mnav .mn-next { background: #1a73e8; color: #fff; }',
-    '#mnav .mn-next:hover { background: #1765cc; }',
-    '#mnav .mn-off { color: #bdc1c6; cursor: default; }',
-    '#mnav .mn-sep { width: 1px; height: 20px; padding: 0; background: rgba(32,33,36,.12); }',
-    'html.dark-theme #mnav, html.dark #mnav, body.dark-theme #mnav { background: rgba(32,33,36,.94); border-color: rgba(255,255,255,.14); }',
-    'html.dark-theme #mnav a, html.dark #mnav a, body.dark-theme #mnav a { color: #e8eaed; }',
-    '@media print { #mnav { display: none !important; } }'
+    '.mnav a:hover { background: #f1f3f4; }',
+    '.mnav .mn-count { font: 700 12.5px/1 "Roboto Mono", "JetBrains Mono", ui-monospace, monospace; color: #1a73e8; padding: 0 8px; }',
+    '.mnav .mn-next { background: #1a73e8; color: #fff; }',
+    '.mnav .mn-next:hover { background: #1765cc; }',
+    '.mnav .mn-off { color: #bdc1c6; cursor: default; }',
+    '.mnav .mn-sep { width: 1px; height: 20px; padding: 0; background: rgba(32,33,36,.12); }',
+    /* Lock the bar's look so slide-level CSS (e.g. title-slide header link styles) can't restyle it */
+    'nav.mnav:is(#mnav,#mnav-top) a, nav.mnav:is(#mnav,#mnav-top) span { background: transparent !important; color: #3c4043 !important; border: 0 !important; box-shadow: none !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: 0 !important; }',
+    'nav.mnav:is(#mnav,#mnav-top) a:hover { background: #f1f3f4 !important; }',
+    'nav.mnav:is(#mnav,#mnav-top) .mn-count { color: #1a73e8 !important; font: 700 12.5px/1 "Roboto Mono", "JetBrains Mono", ui-monospace, monospace !important; }',
+    'nav.mnav:is(#mnav,#mnav-top) a.mn-next { background: #1a73e8 !important; color: #fff !important; }',
+    'nav.mnav:is(#mnav,#mnav-top) a.mn-next:hover { background: #1765cc !important; }',
+    'nav.mnav:is(#mnav,#mnav-top) .mn-off { color: #bdc1c6 !important; }',
+    'nav.mnav:is(#mnav,#mnav-top) .mn-sep { background: rgba(32,33,36,.12) !important; }',
+    'html.dark-theme .mnav, html.dark .mnav, body.dark-theme .mnav { background: rgba(32,33,36,.94); border-color: rgba(255,255,255,.14); }',
+    'html.dark-theme .mnav a, html.dark .mnav a, body.dark-theme .mnav a { color: #e8eaed; }',
+    '@media print { .mnav { display: none !important; } }'
   ].join('\n');
   function injectCss() {
     if (document.getElementById('mnav-css')) return;
@@ -76,10 +89,9 @@
   injectCss();
 
   // ── 2. The master bar ──────────────────────────────────────────────────────
-  function addBar() {
-    if (!document.body || document.getElementById('mnav')) return;
+  function makeBar(id) {
     var bar = document.createElement('nav');
-    bar.id = 'mnav'; bar.setAttribute('aria-label', 'Deck navigation');
+    bar.id = id; bar.className = 'mnav'; bar.setAttribute('aria-label', 'Deck navigation');
     function el(tag, cls, text, href, title) {
       var e = document.createElement(href ? 'a' : tag);
       if (cls) e.className = cls; if (text) e.textContent = text; if (href) e.href = href; if (title) e.title = title;
@@ -90,7 +102,18 @@
     bar.appendChild(prevUrl ? el('a', 'mn-prev', '◀ Prev', prevUrl, 'Previous slide (←)') : el('span', 'mn-prev mn-off', '◀ Prev'));
     bar.appendChild(el('span', 'mn-count', countText));
     bar.appendChild(nextUrl ? el('a', 'mn-next', 'Next ▶', nextUrl, 'Next slide (→)') : el('a', 'mn-next', 'All slides ▶', INDEX, 'Back to all slides'));
-    document.body.appendChild(bar);
+    return bar;
+  }
+  function addBar() {
+    if (!document.body) return;
+    if (!document.getElementById('mnav')) document.body.appendChild(makeBar('mnav'));
+    if (!document.getElementById('mnav-top')) {
+      var top = makeBar('mnav-top');
+      // Digital Day slides / persona map: sit inside the existing top bar, after the Dark / Light toggle.
+      var host = document.querySelector('header.executive-top-nav nav, .mast-nav');
+      if (host) { top.classList.add('mn-inline'); host.appendChild(top); }
+      else { top.classList.add('mn-fixed'); document.body.appendChild(top); }
+    }
   }
 
   // ── 3. Rewire any native links / counters / labels (even though hidden) ─────
@@ -105,7 +128,7 @@
     var els = document.querySelectorAll('a, button, span, div');
     for (var k = 0; k < els.length; k++) {
       var el = els[k];
-      if (el.closest && el.closest('#mnav')) continue;
+      if (el.closest && el.closest('.mnav')) continue;
       if (el.children.length > 2) continue;
       var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
       if (!t || t.length > 24) continue;
