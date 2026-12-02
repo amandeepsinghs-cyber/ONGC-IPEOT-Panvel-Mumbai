@@ -152,6 +152,7 @@
   html.theme-dark .hb-tool img.on-light { display: none; }
   html.theme-dark .hb-tool img.on-dark { display: block; height: 13px; }
   .hb-tool span { font: 600 14px/1 var(--font-display); color: var(--text); letter-spacing: 0; }
+  .hb-tool.sm { padding: 3px 8px; border-radius: 7px; } .hb-tool.sm img { height: 12px; margin: 0; } html.theme-dark .hb-tool.sm img.on-dark { height: 10px; }
   .hb-ph p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--text-muted); }
   .hb-win { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 18px; box-shadow: var(--shadow-md); overflow: hidden; display: flex; flex-direction: column; height: 350px; cursor: pointer; }
   .hb-wbar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--border-subtle); }
@@ -165,6 +166,8 @@
   .hb-facts dd img { width: 20px; height: 20px; margin-right: 4px; vertical-align: middle; }
   .hb-facts dd .bx-ge img { width: auto; height: 11px; margin: 0; }
   .hb-facts dd .bx-ge.mini { margin-left: 0; }
+  .hb-facts dd .hb-tool img { width: auto; height: 12px; margin: 0; }
+  html.theme-dark .hb-facts dd .hb-tool img.on-light { display: none; }
   /* describe — Gemini Enterprise walkthrough. The app is laid out at a fixed 760x472 "screen"
      and a camera (scale + translate) zooms into the area being used, like a product demo. */
   .hb-scene.ge { padding: 0; overflow: hidden; background: var(--canvas); }
@@ -310,7 +313,7 @@
           </div>
         </div>
       </div>
-      <dl class="hb-facts"><dt>Who</dt><dd>The expert — the persona themselves</dd><dt>Time</dt><dd>Minutes to hours</dd><dt>With</dt><dd><span class="bx-ge mini"><img src="../../assets/media/gemini_enterprise_logo.svg" alt="Gemini Enterprise"></span> Agent Designer</dd></dl>
+      <dl class="hb-facts"><dt>Who</dt><dd>The expert — the persona themselves</dd><dt>Time</dt><dd>Minutes to hours</dd><dt>With</dt><dd><span class="hb-tool sm"><img class="on-light" src="../../assets/media/brand/gemini_enterprise_lockup.png" alt="Gemini Enterprise"><img class="on-dark" src="../../assets/media/gemini_enterprise_logo.svg" alt="Gemini Enterprise"></span> Agent Designer</dd></dl>
     </div>
     <div class="hb-pane">
       <div class="hb-ph" style="--pc:var(--purple-ink);--pb:var(--g-purple)"><div class="k2"><i></i>Low-code</div><h2>Design it <span class="hb-tool" title="Built in Gemini Enterprise"><img class="on-light" src="../../assets/media/brand/gemini_enterprise_lockup.png" alt="Gemini Enterprise"><img class="on-dark" src="../../assets/media/gemini_enterprise_logo.svg" alt="Gemini Enterprise"></span></h2><p>Power users lay out the steps, the checks and the approval.</p></div>
@@ -329,7 +332,7 @@
           <div class="w-n" id="wn6" style="left:27%;top:66%"><b>Release</b><small>if yes</small></div>
         </div>
       </div>
-      <dl class="hb-facts"><dt>Who</dt><dd>Power users and the digital CoE</dd><dt>Time</dt><dd>Days</dd><dt>With</dt><dd><span class="bx-ge mini"><img src="../../assets/media/gemini_enterprise_logo.svg" alt="Gemini Enterprise"></span> Agent Designer · Agent Studio</dd></dl>
+      <dl class="hb-facts"><dt>Who</dt><dd>Power users and the digital CoE</dd><dt>Time</dt><dd>Days</dd><dt>With</dt><dd><span class="hb-tool sm"><img class="on-light" src="../../assets/media/brand/gemini_enterprise_lockup.png" alt="Gemini Enterprise"><img class="on-dark" src="../../assets/media/gemini_enterprise_logo.svg" alt="Gemini Enterprise"></span> Agent Designer · Agent Studio</dd></dl>
     </div>
     <div class="hb-pane">
       <div class="hb-ph" style="--pc:var(--green-ink);--pb:var(--g-green)"><div class="k2"><i></i>High-code</div><h2>Engineer it <span class="hb-tool" title="Built in Google Antigravity"><img class="ag" src="../../assets/media/brand/antigravity_mark.png" alt=""><span>Antigravity</span></span></h2><p>Your teams or partners build physics-grounded agents in code.</p></div>
