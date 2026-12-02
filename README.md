@@ -23,8 +23,8 @@ Slides that overlap with the Digital Day deck (CMD title, Jenga, Why Google, bui
 | The proof | CMD cost / revenue / governance · CMD live demos (Drishti · Urvi · Yukti) |
 | Scale | DD one-to-many · DD workforce & workflows (persona map) · CMD Gemini Enterprise portfolio · DD horses for courses (how agents are built) |
 | How | DD build section: architecture · models · governance · surfaces · Jenga · Why Google |
-| The ask | CMD AI Impact Accelerator (the engagement) · CMD FDE ×2 |
-| Appendix | CMD numbers & sources · DD 100 days to proof of value · CMD workforce + well-log digitiser |
+| The ask | CMD AI Impact Accelerator (the engagement) |
+| Appendix | CMD numbers & sources · CMD FDE ×2 · DD 100 days to proof of value · CMD workforce + well-log digitiser |
 
 ## How the merge works
 - The slide files are the originals copied unchanged, except: the title slide's browser-tab title, and two script tags added before `</body>` on each slide in the running order (`assets/deck_order.js`, `assets/master_nav.js`).
