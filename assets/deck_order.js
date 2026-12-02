@@ -44,13 +44,13 @@ window.DECK_ORDER = [
   { act: 'How',         src: 'DD',  title: 'Why Google',                                          path: 'working_deck/build/page_07_gartner.html' },
 
   // ── Act 6 · The ask ──────────────────────────────────────────────────────
-  { act: 'The ask',     src: 'DD',  title: '100 days to proof of value',                          path: 'working_deck/build/page_08_100_days.html' },
+  { act: 'The ask',     src: 'CMD', title: 'The engagement: AI Impact Accelerator',                path: 'cmd_meeting/deck/working_deck/pages/page_07.html' },
   { act: 'The ask',     src: 'CMD', title: 'Forward Deployed Engineering: real AI impact',        path: 'cmd_meeting/deck/working_deck/pages/page_fde1.html' },
   { act: 'The ask',     src: 'CMD', title: 'How FDEs work',                                       path: 'cmd_meeting/deck/working_deck/pages/page_fde2.html' },
 
   // ── Appendix ─────────────────────────────────────────────────────────────
   { act: 'Appendix',    src: 'CMD', title: 'Numbers behind the story (sources)',                  path: 'cmd_meeting/deck/working_deck/pages/page_08.html' },
-  { act: 'Appendix',    src: 'CMD', title: 'AI Impact Accelerator (CMD version of the ask)',      path: 'cmd_meeting/deck/working_deck/pages/page_07.html' },
+  { act: 'Appendix',    src: 'DD',  title: '100 days to proof of value (alt. ask)',               path: 'working_deck/build/page_08_100_days.html' },
   { act: 'Appendix',    src: 'CMD', title: 'Your workforce leading a squad of AI agents (+ well-log digitiser)', path: 'cmd_meeting/deck/working_deck/pages/page_04.html' },
 ];
 
