@@ -18,7 +18,7 @@ Slides that overlap with the Digital Day deck (CMD title, Jenga, Why Google, bui
 ## Running order
 | Act | Slides |
 |---|---|
-| Open | DD title (ONGC IPEOT) · CMD intro ×3 · Why this is a business conversation |
+| Open | DD title · CMD intro ×3 · Why this is a business conversation |
 | The problem | DD upstream: capital reality · Swiss cheese · crew change · the plug is an agent |
 | The proof | CMD cost / revenue / governance · CMD live demos (Drishti · Urvi · Yukti) · DD Sagar Drishti demo |
 | Scale | DD one-to-many · CMD Gemini Enterprise portfolio · CMD workforce + digitiser · DD persona map |
