@@ -28,13 +28,12 @@ window.DECK_ORDER = [
   // ── Act 3 · The proof (demo block: pick what to show live) ───────────────
   { act: 'The proof',   src: 'CMD', title: 'The agentic organisation: cost · revenue · governance', path: 'cmd_meeting/deck/working_deck/pages/page_01.html' },
   { act: 'The proof',   src: 'CMD', title: 'Live demonstrations: Drishti AI · Urvi AI · Yukti AI', path: 'cmd_meeting/deck/working_deck/pages/page_02.html' },
-  { act: 'The proof',   src: 'DD',  title: 'Sagar Drishti demo',                                  path: 'working_deck/upstream/05_sagar_drishti_demo.html' },
 
   // ── Act 4 · Scale ────────────────────────────────────────────────────────
   { act: 'Scale',       src: 'DD',  title: 'From one agent to an agentic organisation',           path: 'working_deck/bridge/06_one_to_many.html' },
+  { act: 'Scale',       src: 'DD',  title: 'Agentic Transformation Across Workforce & Workflows', path: 'working_deck/persona_map.html' },
   { act: 'Scale',       src: 'CMD', title: 'A portfolio of AI agents: Gemini Enterprise',         path: 'cmd_meeting/deck/working_deck/pages/page_03.html' },
   { act: 'Scale',       src: 'CMD', title: 'Your workforce leading a squad of AI agents (+ well-log digitiser)', path: 'cmd_meeting/deck/working_deck/pages/page_04.html' },
-  { act: 'Scale',       src: 'DD',  title: 'Persona map (upstream)',                              path: 'working_deck/persona_map.html' },
 
   // ── Act 5 · How ──────────────────────────────────────────────────────────
   { act: 'How',         src: 'DD',  title: 'How agents are built',                                path: 'working_deck/build/page_01_build.html' },
@@ -58,6 +57,7 @@ window.DECK_ORDER = [
 /* Slides kept out of the running order because the Digital Day deck already
  * covers the same topic. Listed on the master index so they stay one click away. */
 window.DECK_PARKED = [
+  { src: 'DD',  title: 'Sagar Drishti demo slide (video)',             path: 'working_deck/upstream/05_sagar_drishti_demo.html',             why: 'Redundant with the live-demo slide; kept as an offline video backup' },
   { src: 'CMD', title: 'CMD title slide',                          path: 'cmd_meeting/deck/working_deck/pages/page_00.html',              why: 'Replaced by the DD title' },
   { src: 'CMD', title: 'Structural resilience (Jenga), CMD version', path: 'cmd_meeting/deck/working_deck/pages/page_05.html',            why: 'DD build/page_06 used' },
   { src: 'CMD', title: 'Why Google, CMD version',                  path: 'cmd_meeting/deck/working_deck/pages/page_06.html',              why: 'DD build/page_07 used' },
