@@ -21,8 +21,8 @@ Slides that overlap with the Digital Day deck (CMD title, Jenga, Why Google, bui
 | Open | DD title · CMD intro ×3 · Why this is a business conversation |
 | The problem | DD upstream: capital reality · Swiss cheese · crew change · the plug is an agent |
 | The proof | CMD cost / revenue / governance · CMD live demos (Drishti · Urvi · Yukti) |
-| Scale | DD one-to-many · DD workforce & workflows (persona map) · CMD Gemini Enterprise portfolio · CMD workforce + digitiser |
-| How | DD build section: build · architecture · models · governance · surfaces · Jenga · Why Google |
+| Scale | DD one-to-many · DD workforce & workflows (persona map) · CMD Gemini Enterprise portfolio · DD horses for courses (how agents are built) · CMD workforce + digitiser |
+| How | DD build section: architecture · models · governance · surfaces · Jenga · Why Google |
 | The ask | DD 100 days · CMD FDE ×2 |
 | Appendix | CMD numbers & sources · CMD AI Impact Accelerator |
 

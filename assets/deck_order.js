@@ -33,10 +33,10 @@ window.DECK_ORDER = [
   { act: 'Scale',       src: 'DD',  title: 'From one agent to an agentic organisation',           path: 'working_deck/bridge/06_one_to_many.html' },
   { act: 'Scale',       src: 'DD',  title: 'Agentic Transformation Across Workforce & Workflows', path: 'working_deck/persona_map.html' },
   { act: 'Scale',       src: 'CMD', title: 'A portfolio of AI agents: Gemini Enterprise',         path: 'cmd_meeting/deck/working_deck/pages/page_03.html' },
+  { act: 'Scale',       src: 'DD',  title: 'Horses for courses: how agents are built',          path: 'working_deck/build/page_01_build.html' },
   { act: 'Scale',       src: 'CMD', title: 'Your workforce leading a squad of AI agents (+ well-log digitiser)', path: 'cmd_meeting/deck/working_deck/pages/page_04.html' },
 
   // ── Act 5 · How ──────────────────────────────────────────────────────────
-  { act: 'How',         src: 'DD',  title: 'How agents are built',                                path: 'working_deck/build/page_01_build.html' },
   { act: 'How',         src: 'DD',  title: 'Architecture',                                        path: 'working_deck/build/page_02_architecture.html' },
   { act: 'How',         src: 'DD',  title: 'Model choice',                                        path: 'working_deck/build/page_03_models.html' },
   { act: 'How',         src: 'DD',  title: 'Governance',                                          path: 'working_deck/build/page_04_govern.html' },
