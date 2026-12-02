@@ -62,6 +62,16 @@
     }
     document.querySelectorAll('[data-jcount], #navCount').forEach(function (el) { el.textContent = countText; el.hidden = false; });
 
+    // CMD slides: bottom HUD pager  <nav class="hud"><a>◀</a><span class="n">1 / 13</span><a class="next">Next ▶</a></nav>
+    document.querySelectorAll('nav.hud').forEach(function (hud) {
+      var n = hud.querySelector('.n'); if (n) n.textContent = countText;
+      var nx = hud.querySelector('a.next');
+      if (nx) { setLink(nx, nextUrl || INDEX); nx.textContent = nextUrl ? 'Next ▶' : 'All slides ▶'; hasVisibleNext = true; }
+      var pv = hud.querySelector('a:not(.next)');
+      if (!pv && prevUrl) { pv = document.createElement('a'); pv.textContent = '◀'; hud.insertBefore(pv, hud.firstChild); }
+      if (pv && prevUrl) setLink(pv, prevUrl);
+    });
+
     // Home / "All slides" links → master index.
     document.querySelectorAll('a[href]').forEach(function (a) {
       var h = a.getAttribute('href');

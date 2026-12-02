@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Text:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap">
 <style>
-  :root { --bg:#06090e; --card:#0f1622; --line:rgba(255,255,255,.08); --txt:#e8eaed; --dim:#9aa0a6;
-          --blue:#8ab4f8; --grad:linear-gradient(90deg,#217BFE 0%,#078EFB 33%,#AC87EB 67%,#EE4D5D 100%); }
+  :root { --bg:#f8f9fc; --card:#ffffff; --line:rgba(32,33,36,.10); --txt:#202124; --dim:#5f6368;
+          --blue:#1a73e8; --grad:linear-gradient(90deg,#217BFE 0%,#078EFB 33%,#AC87EB 67%,#EE4D5D 100%); }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--txt); font-family:'Google Sans Text','Google Sans',system-ui,sans-serif; }
-  header { display:flex; align-items:center; gap:14px; padding:18px 4vw; border-bottom:1px solid var(--line); }
+  header { background:#fff; display:flex; align-items:center; gap:14px; padding:18px 4vw; border-bottom:1px solid var(--line); }
   header img { height:30px; }
   header .sep { width:1px; height:20px; background:var(--line); }
   header .tag { font:700 11.5px/1 'Roboto Mono',monospace; letter-spacing:1.5px; color:var(--dim); text-transform:uppercase; }
@@ -20,8 +20,8 @@
   .kicker { font:800 13px/1 'Google Sans',sans-serif; letter-spacing:2px; color:var(--blue); margin-bottom:18px; }
   h1 { font:800 52px/1.1 'Google Sans',sans-serif; letter-spacing:-1px; margin:0 0 14px; }
   h1 .g { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-  .lede { font-size:19px; color:#cbd5e1; font-style:italic; max-width:900px; margin:0 0 28px; }
-  .cta { display:inline-flex; gap:10px; align-items:center; padding:14px 26px; border-radius:999px; background:#fff; color:#000;
+  .lede { font-size:19px; color:#3c4043; font-style:italic; max-width:900px; margin:0 0 28px; }
+  .cta { display:inline-flex; gap:10px; align-items:center; padding:14px 26px; border-radius:999px; background:#1a73e8; color:#fff;
          font:700 15px/1 'Google Sans',sans-serif; text-decoration:none; }
   .hint { color:var(--dim); font-size:13px; margin:14px 0 44px; }
   .hint kbd { font:600 12px 'Roboto Mono',monospace; border:1px solid var(--line); border-radius:4px; padding:1px 6px; color:var(--txt); }
@@ -30,13 +30,13 @@
   .act span { font:600 12px 'Roboto Mono',monospace; color:var(--dim); }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:12px; }
   a.tile { display:flex; gap:12px; align-items:flex-start; padding:14px 16px; border:1px solid var(--line); border-radius:14px;
-           background:var(--card); color:var(--txt); text-decoration:none; transition:border-color .15s, transform .15s; }
-  a.tile:hover { border-color:var(--blue); transform:translateY(-1px); }
+           background:var(--card); color:var(--txt); text-decoration:none; transition:border-color .15s, transform .15s, box-shadow .15s; box-shadow:0 1px 2px rgba(60,64,67,.08); }
+  a.tile:hover { border-color:var(--blue); transform:translateY(-1px); box-shadow:0 4px 12px rgba(60,64,67,.15); }
   .num { font:700 13px 'Roboto Mono',monospace; color:var(--blue); min-width:24px; padding-top:2px; }
   .t { font-weight:600; font-size:14.5px; line-height:1.35; }
   .src { display:inline-block; margin-top:6px; font:700 10.5px 'Roboto Mono',monospace; letter-spacing:1px; padding:2px 7px; border-radius:999px; }
-  .src.DD { background:rgba(138,180,248,.14); color:#8ab4f8; }
-  .src.CMD { background:rgba(172,135,235,.16); color:#c5aef5; }
+  .src.DD { background:#e8f0fe; color:#1967d2; }
+  .src.CMD { background:#f3e8fd; color:#8430ce; }
   details { margin-top:56px; border-top:1px solid var(--line); padding-top:22px; }
   summary { cursor:pointer; font:700 16px 'Google Sans',sans-serif; color:var(--dim); }
   details .grid a.tile { opacity:.6; }
