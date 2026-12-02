@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Demonstrations | ONGC</title>
+  <link rel="stylesheet" href="../../assets/slide.css">
+  <script src="../../assets/slide.js"></script>
+  <style>
+    .cols { margin-top: 24px; }
+    .foot { bottom: 26px; }
+    .foot a { color: inherit; text-decoration: underline; text-decoration-color: rgba(26,115,232,.45); }
+    .col { padding: 0; overflow: hidden; }
+    .shot { position: relative; height: 250px; flex: none; overflow: hidden; }
+    .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%); }
+    .shot .place { position: absolute; left: 22px; bottom: 16px; z-index: 2; color: #FFF; font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 8px; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+    .shot .place::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px rgba(255,255,255,.85); }
+    .shot .credit { position: absolute; right: 10px; top: 10px; padding: 3px 8px; border-radius: 6px; background: rgba(0,0,0,.45); z-index: 2; font-size: 12px; color: rgba(255,255,255,.85); }
+    .body { flex: 1; display: flex; flex-direction: column; padding: 18px 34px 24px; }
+    .col .agent { font-size: 44px; margin-top: 4px; }
+    .col .problem { font-size: 23px; min-height: 0; margin-top: 6px; line-height: 1.36; color: #334155; }
+    .col .hero { margin-top: 10px; }
+    .col .big { font-size: 62px; }
+    .col .big small { font-size: 36px; }
+    .col .cap { font-size: 20px; margin-top: 8px; }
+    .vs { margin-top: 10px; gap: 6px; }
+    .vs .row { font-size: 18px; grid-template-columns: 170px 1fr 60px; }
+    .thesis { font-size: 36px; }
+    .btn { padding: 16px 24px; font-size: 22px; }
+    .shot.hq img { filter: contrast(1.25) saturate(1.15) brightness(1.02); object-position: center 55%; transform: scale(1.35); }
+    .shot.field img { object-position: 50% 50%; }
+    .pin { position: absolute; z-index: 2; left: 46%; top: 38%; width: 18px; height: 18px; border-radius: 50%; background: #188038; box-shadow: 0 0 0 6px rgba(24,128,56,.35), 0 0 0 14px rgba(24,128,56,.15); }
+    .facts { margin-top: 14px; border-top: 1px solid var(--line); }
+    .facts .f { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 19px; color: var(--muted); }
+    .facts .f b { font-size: 21px; font-weight: 700; color: var(--white); white-space: nowrap; }
+    .facts sup a { color: #1A73E8; font-size: 13px; font-weight: 700; text-decoration: none; margin-left: 2px; }
+    .srcline { font-size: 12.5px; line-height: 1.35; color: var(--muted); margin: -10px 0 14px; }
+    .srcline a { color: inherit; text-decoration: underline; text-decoration-color: rgba(26,115,232,.45); }
+    .col .hero .cap { min-height: 0; }
+    .col .btn { margin-top: auto; }
+    .col .facts { margin-bottom: 18px; }
+    .prod { margin-top: 14px; margin-bottom: 18px; border-top: 1px solid var(--line); padding-top: 8px; }
+    .prod-h { display: flex; justify-content: space-between; align-items: baseline; white-space: nowrap; font-size: 16px; color: var(--muted); margin-bottom: 4px; }
+    .prod-h b { font-size: 18px; color: var(--white); }
+    .scen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .scen span { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 10px; background: #F1F8F3; border: 1px solid #CEEAD6; }
+    .scen i { font-style: normal; font-size: 13px; color: #188038; font-weight: 700; letter-spacing: .3px; }
+    .scen b { font-size: 20px; color: var(--white); }
+  </style>
+<style>.top a.home { display: flex; align-items: center; } .top a.home img { display: block; }</style>
+</head>
+<!-- Numbers and sources: ../../../NUMBERS_AND_SOURCES.md and the appendix slide (page_08.html) -->
+<body data-prev="page_01.html" data-next="page_03.html">
+  <div class="stage">
+    <div class="bg"></div>
+    <div class="top">
+      <a class="home" href="../../index.html" title="Home"><img src="../../assets/media/wip/image25.png" alt="Google Cloud"></a>
+      <span class="div"></span>
+      <img class="ongc" src="../../assets/media/ongc_logo.svg" alt="ONGC">
+      <span class="sp"></span><span class="sec">06 // Live demonstrations</span>
+    </div>
+
+    <div class="content">
+      <h1 class="h1" style="margin-top:18px; font-size:54px">Live <span class="grad">demonstrations</span></h1>
+
+      <div class="cols">
+        <!-- REDUCE COST · the rig -->
+        <article class="col c-blue">
+          <div class="shot"><img src="../../assets/media/photos/drilling_rig.jpg" alt="Offshore drilling rig"><span class="place">The rig</span></div>
+          <div class="body">
+            <div class="verb">Reduce cost</div>
+            <div class="agent">Drishti AI</div>
+            <p class="problem">Watches the well live and warns before mud-weight and kick risks cost rig days.</p>
+            <div class="hero">
+              <div class="big grad">~₹3,300<small> Cr</small></div>
+              <div class="cap">a year of drilling spend on non-productive rig time</div>
+            </div>
+            <div class="facts"><div class="f"><span>Drilling capex FY26 · FY27</span><b>₹16,565 · ₹15,150 Cr<sup><a href="https://psuwatch.com/newsupdates/ongc-bets-rs-1-lakh-cr-on-deepwater-but-says-only-a-big-discovery-will-lift-its-flat-output" target="_blank" rel="noopener">2</a></sup></b></div><div class="f"><span>ONGC rig NPT, FY23 → FY24</span><b>22.7% → 18.7%<sup><a href="../../../sources/ONGC_reports/ONGC_CorpPres_Jun2024.pdf#page=14" target="_blank" rel="noopener">1</a></sup></b></div><div class="f"><span>~20% of deepwater plan, FY27–31</span><b>~₹20,000 Cr<sup><a href="https://psuwatch.com/newsupdates/ongc-bets-rs-1-lakh-cr-on-deepwater-but-says-only-a-big-discovery-will-lift-its-flat-output" target="_blank" rel="noopener">2</a></sup></b></div></div><div class="srcline"><a href="../../../sources/ONGC_reports/ONGC_CorpPres_Jun2024.pdf#page=14" target="_blank" rel="noopener">1 ONGC Corporate Presentation, Jun 2024, p.14</a> · <a href="https://psuwatch.com/newsupdates/ongc-bets-rs-1-lakh-cr-on-deepwater-but-says-only-a-big-discovery-will-lift-its-flat-output" target="_blank" rel="noopener">2 PSUWatch, 31 Aug 2026</a></div>
+            <a class="btn" href="https://sagar-drishti-248430093579.us-central1.run.app" target="_blank" rel="noopener">Launch Drishti AI ↗ <span>live</span></a>
+          </div>
+        </article>
+
+        <!-- INCREASE REVENUE · the field -->
+        <article class="col c-green">
+          <div class="shot field"><img src="../../assets/media/photos/urvi_geleki_wells.png" alt="Urvi AI live view of Geleki field wells"><span class="place">Geleki field, Assam · Urvi AI live view</span><span class="credit">Urvi AI demo · synthetic wells · imagery Esri, Maxar</span></div>
+          <div class="body">
+            <div class="verb">Increase revenue</div>
+            <div class="agent">Urvi AI</div>
+            <p class="problem">Finds sick wells, diagnoses why, and ranks the next workover by barrels recovered.</p>
+            <div class="hero">
+              <div class="big grad">₹1,200–6,000<small> Cr</small></div>
+              <div class="cap">a year if 1–5% of production is protected</div>
+            </div>
+            <div class="facts"><div class="f"><span>Conservative · 1%</span><b>₹1,200 Cr a year</b></div><div class="f"><span>Middle · 3%</span><b>₹3,600 Cr a year</b></div><div class="f"><span>Optimistic · 5%</span><b>₹6,000 Cr a year</b></div></div><div class="srcline">Illustrative · 1–5% of ₹1,20,140 Cr FY26 crude + gas sales · <a href="../../../sources/ONGC_reports/ONGC_AR_FY2025-26.pdf#page=23" target="_blank" rel="noopener">ONGC Annual Report FY26, p.21</a></div>
+            <a class="btn" href="https://wellpulse-app-806277846965.us-central1.run.app" target="_blank" rel="noopener">Launch Urvi AI ↗ <span>live</span></a>
+          </div>
+        </article>
+
+        <!-- GOVERNANCE · corporate HQ -->
+        <article class="col c-violet">
+          <div class="shot hq"><img src="../../assets/media/photos/ongc_hq_vasant_kunj.jpg" alt="ONGC corporate headquarters, Vasant Kunj, New Delhi"><span class="place">ONGC Corporate HQ, New Delhi</span><span class="credit">Photo: Biswarup Ganguly, CC BY 3.0</span></div>
+          <div class="body">
+            <div class="verb">Financial &amp; people governance</div>
+            <div class="agent">Yukti AI</div>
+            <p class="problem">Right people, right jobs, right financial decisions.</p>
+            <div class="hero">
+              <div class="big grad">₹40,000<small> Cr</small></div>
+              <div class="cap">a year of people and capital spend, governed by AI</div>
+            </div>
+            <div class="facts"><div class="f"><span>People, FY26</span><b>~23,000<sup><a href="../../../sources/ONGC_reports/ONGC_AR_FY2025-26.pdf#page=24" target="_blank" rel="noopener">1</a></sup></b></div><div class="f"><span>Employee cost, FY26</span><b>₹10,211 Cr<sup><a href="../../../sources/ONGC_reports/ONGC_AR_FY2025-26.pdf#page=24" target="_blank" rel="noopener">1</a></sup></b></div><div class="f"><span>Capex plan, FY27</span><b>₹30,000 Cr<sup><a href="https://psuwatch.com/newsupdates/ongc-bets-rs-1-lakh-cr-on-deepwater-but-says-only-a-big-discovery-will-lift-its-flat-output" target="_blank" rel="noopener">2</a></sup></b></div></div><div class="srcline"><a href="../../../sources/ONGC_reports/ONGC_AR_FY2025-26.pdf#page=24" target="_blank" rel="noopener">1 ONGC Annual Report FY26, p.22</a> · <a href="https://psuwatch.com/newsupdates/ongc-bets-rs-1-lakh-cr-on-deepwater-but-says-only-a-big-discovery-will-lift-its-flat-output" target="_blank" rel="noopener">2 PSUWatch, 31 Aug 2026</a></div>
+            <a class="btn" href="https://yukti-ai-b6cmgrx7ka-el.a.run.app" target="_blank" rel="noopener">Launch Yukti AI ↗ <span>sign-in</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="foot">Sources: <a href="../../../sources/ONGC_reports/ONGC_AR_FY2025-26.pdf#page=23" target="_blank" rel="noopener">ONGC Annual Report FY26, pp.21–22</a> · <a href="../../../sources/ONGC_reports/ONGC_CorpPres_Jun2024.pdf#page=14" target="_blank" rel="noopener">ONGC Corporate Presentation, Jun 2024, p.14</a> · <a href="https://psuwatch.com/newsupdates/ongc-bets-rs-1-lakh-cr-on-deepwater-but-says-only-a-big-discovery-will-lift-its-flat-output" target="_blank" rel="noopener">PSUWatch, 31 Aug 2026</a>. Details in appendix.</div>
+  </div>
+  <nav class="hud"><a href="page_01.html">◀</a><span class="n">6 / 13</span><a class="next" href="page_03.html">Next ▶</a></nav>
+<script src="../../../../assets/deck_order.js"></script><script src="../../../../assets/master_nav.js"></script>
+</body>
+</html>
