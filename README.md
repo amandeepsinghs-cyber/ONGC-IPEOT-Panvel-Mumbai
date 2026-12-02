@@ -5,7 +5,7 @@ A merged master deck for the ONGC IPEOT Panvel leadership meeting. It combines:
 - **DD**: the ONGC Digital Day deck (base, copied from `O&G_slidedeck_agentic_transformation`), and
 - **CMD**: the ONGC CMD meeting deck (copied into [`cmd_meeting/`](cmd_meeting/)), which adds the intro slides, the cost / revenue / governance prelude, the three live demos, the Gemini Enterprise portfolio, the agentic workforce + well-log digitiser, the FDE slides and the numbers appendix.
 
-> **Story:** You saw the problem at Digital Day and the agents with your CIO. Today: what an agentic IPEOT looks like, and how we get there in 100 days.
+> **Story:** Agentic transformation of ONGC: from one agent to an agentic organisation. (ONGC narrative, deliberately not customised to IPEOT.)
 
 ## Open the deck
 Open [`index.html`](index.html) in Chrome and click **Start the briefing**. Use **← / →** to move through all 28 slides across both decks; **F** for fullscreen on most slides.
@@ -27,7 +27,7 @@ Slides that overlap with the Digital Day deck (CMD title, Jenga, Why Google, bui
 | Appendix | CMD numbers & sources · CMD AI Impact Accelerator |
 
 ## How the merge works
-- The slide files are the originals copied unchanged, except: the title slide kicker (`ONGC IPEOT · PANVEL`), and two script tags added before `</body>` on each slide in the running order (`assets/deck_order.js`, `assets/master_nav.js`).
+- The slide files are the originals copied unchanged, except: the title slide's browser-tab title, and two script tags added before `</body>` on each slide in the running order (`assets/deck_order.js`, `assets/master_nav.js`).
 - `index_digital_day.html` and `cmd_meeting/deck/index.html` are the original launchers, kept for reference.
 - Numbers and sources: [`cmd_meeting/NUMBERS_AND_SOURCES.md`](cmd_meeting/NUMBERS_AND_SOURCES.md). All demo data is synthetic and representative.
 - Large `.pptx` files are excluded from git (`.gitignore`, GitHub 100 MB limit).

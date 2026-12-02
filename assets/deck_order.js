@@ -13,7 +13,7 @@
  */
 window.DECK_ORDER = [
   // ── Act 1 · Open ─────────────────────────────────────────────────────────
-  { act: 'Open',        src: 'DD',  title: 'Title: Agentic Transformation (ONGC IPEOT)',          path: 'working_deck/pages/page_00.html' },
+  { act: 'Open',        src: 'DD',  title: 'Title: Agentic Transformation',                        path: 'working_deck/pages/page_00.html' },
   { act: 'Open',        src: 'CMD', title: 'What is changing in AI?',                             path: 'cmd_meeting/deck/working_deck/pages/page_intro1.html' },
   { act: 'Open',        src: 'CMD', title: 'Our belief: secure enterprise context',               path: 'cmd_meeting/deck/working_deck/pages/page_intro2.html' },
   { act: 'Open',        src: 'CMD', title: 'Enterprise agents: ONGC use cases',                   path: 'cmd_meeting/deck/working_deck/pages/page_intro3.html' },
