@@ -35,8 +35,8 @@
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   var countText = pad(idx + 1) + ' / ' + pad(total);
 
-  var PREV_RE = /^(←|‹|<)?\s*(prev(ious)?)(\s*page)?\s*(←)?$/i;
-  var NEXT_RE = /^(next)(\s*page)?\s*(→|›|>)?$/i;
+  var PREV_RE = /^(←|‹|<|◀)?\s*(prev(ious)?)(\s*page)?\s*(←|◀)?$/i;
+  var NEXT_RE = /^(next)(\s*page)?\s*(→|›|>|▶)?$/i;
   var COUNT_RE = /^\s*\d{2}\s*\/\s*\d{2}\s*$/;
   var spaceNav = /^cmd_meeting\//.test(entry.path) ||
                  /why_business_conversation\.html$|page_08_100_days\.html$/.test(entry.path);
@@ -57,7 +57,7 @@
       if (!t || t.length > 24) continue;
       var id = el.id || '';
       if (/nav-prev/.test(id) || (PREV_RE.test(t) && (el.tagName === 'A' || el.tagName === 'BUTTON'))) setLink(el, prevUrl);
-      else if (/nav-next/.test(id) || (NEXT_RE.test(t) && (el.tagName === 'A' || el.tagName === 'BUTTON'))) { setLink(el, nextUrl); hasVisibleNext = true; }
+      else if (/nav-next/.test(id) || (NEXT_RE.test(t) && (el.tagName === 'A' || el.tagName === 'BUTTON'))) { setLink(el, nextUrl || INDEX); hasVisibleNext = true; }
       else if (COUNT_RE.test(t) && el.children.length === 0) el.textContent = countText;
     }
     document.querySelectorAll('[data-jcount], #navCount').forEach(function (el) { el.textContent = countText; el.hidden = false; });
