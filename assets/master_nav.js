@@ -1,14 +1,16 @@
 /*
- * master_nav.js: one navigation layer across the merged IPEOT deck.
+ * master_nav.js: one consistent navigation layer across the merged deck.
  *
  * Loaded (after deck_order.js) by every slide in window.DECK_ORDER. It:
  *   1. finds where the current slide sits in DECK_ORDER;
- *   2. points the slide's own Prev / Next buttons at the neighbours in that order;
- *   3. rewrites "NN / 16"-style counters to "NN / TOTAL";
- *   4. points "home" / "All slides" links at the master index;
- *   5. takes over ← / → (and Space / PageDown on slides that used them for paging),
- *      so the arrow keys follow the master order across both decks;
- *   6. adds a small floating pager on slides that have no visible Next button.
+ *   2. shows ONE navigation bar, identical on every slide (bottom-right):
+ *        ☰ All slides · ◀ Prev · NN / TOTAL · Next ▶
+ *   3. hides each source deck's own Prev / Next controls (Digital Day top-bar buttons and
+ *      bottom dock, CMD corner HUD, persona-map buttons, title-slide HUD), keeping
+ *      the Google Cloud brand and the Dark / Light toggle;
+ *   4. renumbers section labels ("STAGE 03 // …", "05 // …") to the master order;
+ *   5. takes over ← / → (and Space / PageDown on slides that used them for paging);
+ *   6. still rewires any hidden native links, so nothing points at the old order.
  * The original slide files are otherwise untouched.
  */
 (function () {
@@ -26,14 +28,15 @@
   for (var i = 0; i < order.length; i++) {
     if (here === norm(new URL(order[i].path, ROOT).pathname)) { idx = i; break; }
   }
-  if (idx === -1) return; // not in the running order (parked slide): leave its own navigation alone
+  if (idx === -1) return; // parked slide: leave its own navigation alone
 
   var entry = order[idx];
   var prevUrl = idx > 0 ? new URL(order[idx - 1].path, ROOT).href : null;
   var nextUrl = idx < order.length - 1 ? new URL(order[idx + 1].path, ROOT).href : null;
   var total = order.length;
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-  var countText = pad(idx + 1) + ' / ' + pad(total);
+  var NN = pad(idx + 1);
+  var countText = NN + ' / ' + pad(total);
 
   var PREV_RE = /^(←|‹|<|◀)?\s*(prev(ious)?)(\s*page)?\s*(←|◀)?$/i;
   var NEXT_RE = /^(next)(\s*page)?\s*(→|›|>|▶)?$/i;
@@ -41,6 +44,56 @@
   var spaceNav = /^cmd_meeting\//.test(entry.path) ||
                  /why_business_conversation\.html$|page_08_100_days\.html$/.test(entry.path);
 
+  // ── 1. Hide the source decks' own navigation; style the master bar ─────────
+  var css = [
+    /* CMD corner HUD, DD bottom dock, DD title-slide HUD */
+    'nav.hud, aside.floating-dock, .hud-controls { display: none !important; }',
+    /* DD top bar: hide Prev / count / Next / All Slides, keep brand + theme toggle */
+    'header.executive-top-nav nav > a, header.executive-top-nav nav > span { display: none !important; }',
+    /* Persona map top bar: same rule */
+    '.mast-nav a.mast-btn, .mast-nav .mast-count, .mast-nav .mast-cta { display: none !important; }',
+    /* The one master bar */
+    '#mnav { position: fixed; right: 22px; bottom: 18px; z-index: 2147483000; display: flex; align-items: center; gap: 4px;',
+    '  padding: 5px; border-radius: 999px; background: rgba(255,255,255,.96); border: 1px solid rgba(32,33,36,.12);',
+    '  box-shadow: 0 6px 22px rgba(32,33,36,.18); font: 600 13px/1 "Google Sans", "Google Sans Text", Roboto, system-ui, sans-serif; }',
+    '#mnav a, #mnav span { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px;',
+    '  color: #3c4043; text-decoration: none; white-space: nowrap; }',
+    '#mnav a:hover { background: #f1f3f4; }',
+    '#mnav .mn-count { font: 700 12.5px/1 "Roboto Mono", "JetBrains Mono", ui-monospace, monospace; color: #1a73e8; padding: 0 8px; }',
+    '#mnav .mn-next { background: #1a73e8; color: #fff; }',
+    '#mnav .mn-next:hover { background: #1765cc; }',
+    '#mnav .mn-off { color: #bdc1c6; cursor: default; }',
+    '#mnav .mn-sep { width: 1px; height: 20px; padding: 0; background: rgba(32,33,36,.12); }',
+    'html.dark-theme #mnav, html.dark #mnav, body.dark-theme #mnav { background: rgba(32,33,36,.94); border-color: rgba(255,255,255,.14); }',
+    'html.dark-theme #mnav a, html.dark #mnav a, body.dark-theme #mnav a { color: #e8eaed; }',
+    '@media print { #mnav { display: none !important; } }'
+  ].join('\n');
+  function injectCss() {
+    if (document.getElementById('mnav-css')) return;
+    var st = document.createElement('style'); st.id = 'mnav-css'; st.textContent = css;
+    (document.head || document.documentElement).appendChild(st);
+  }
+  injectCss();
+
+  // ── 2. The master bar ──────────────────────────────────────────────────────
+  function addBar() {
+    if (!document.body || document.getElementById('mnav')) return;
+    var bar = document.createElement('nav');
+    bar.id = 'mnav'; bar.setAttribute('aria-label', 'Deck navigation');
+    function el(tag, cls, text, href, title) {
+      var e = document.createElement(href ? 'a' : tag);
+      if (cls) e.className = cls; if (text) e.textContent = text; if (href) e.href = href; if (title) e.title = title;
+      return e;
+    }
+    bar.appendChild(el('span', 'mn-home', '☰ All slides', INDEX, 'All slides'));
+    bar.appendChild(el('span', 'mn-sep'));
+    bar.appendChild(prevUrl ? el('a', 'mn-prev', '◀ Prev', prevUrl, 'Previous slide (←)') : el('span', 'mn-prev mn-off', '◀ Prev'));
+    bar.appendChild(el('span', 'mn-count', countText));
+    bar.appendChild(nextUrl ? el('a', 'mn-next', 'Next ▶', nextUrl, 'Next slide (→)') : el('a', 'mn-next', 'All slides ▶', INDEX, 'Back to all slides'));
+    document.body.appendChild(bar);
+  }
+
+  // ── 3. Rewire any native links / counters / labels (even though hidden) ─────
   function setLink(el, url) {
     if (!url) return;
     if (el.tagName === 'A') { el.setAttribute('href', url); el.removeAttribute('onclick'); }
@@ -48,29 +101,36 @@
   }
 
   function apply() {
-    var hasVisibleNext = false;
+    injectCss();
     var els = document.querySelectorAll('a, button, span, div');
     for (var k = 0; k < els.length; k++) {
       var el = els[k];
+      if (el.closest && el.closest('#mnav')) continue;
       if (el.children.length > 2) continue;
       var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
       if (!t || t.length > 24) continue;
       var id = el.id || '';
       if (/nav-prev/.test(id) || (PREV_RE.test(t) && (el.tagName === 'A' || el.tagName === 'BUTTON'))) setLink(el, prevUrl);
-      else if (/nav-next/.test(id) || (NEXT_RE.test(t) && (el.tagName === 'A' || el.tagName === 'BUTTON'))) { setLink(el, nextUrl || INDEX); hasVisibleNext = true; }
+      else if (/nav-next/.test(id) || (NEXT_RE.test(t) && (el.tagName === 'A' || el.tagName === 'BUTTON'))) setLink(el, nextUrl || INDEX);
       else if (COUNT_RE.test(t) && el.children.length === 0) el.textContent = countText;
     }
-    document.querySelectorAll('[data-jcount], #navCount').forEach(function (el) { el.textContent = countText; el.hidden = false; });
-
-    // CMD slides: bottom HUD pager  <nav class="hud"><a>◀</a><span class="n">1 / 13</span><a class="next">Next ▶</a></nav>
+    document.querySelectorAll('[data-jcount], #navCount').forEach(function (el) { el.textContent = countText; });
     document.querySelectorAll('nav.hud').forEach(function (hud) {
       var n = hud.querySelector('.n'); if (n) n.textContent = countText;
-      var nx = hud.querySelector('a.next');
-      if (nx) { setLink(nx, nextUrl || INDEX); nx.textContent = nextUrl ? 'Next ▶' : 'All slides ▶'; hasVisibleNext = true; }
-      var pv = hud.querySelector('a:not(.next)');
-      if (!pv && prevUrl) { pv = document.createElement('a'); pv.textContent = '◀'; hud.insertBefore(pv, hud.firstChild); }
-      if (pv && prevUrl) setLink(pv, prevUrl);
+      var nx = hud.querySelector('a.next'); if (nx) setLink(nx, nextUrl || INDEX);
+      var pv = hud.querySelector('a:not(.next)'); if (pv && prevUrl) setLink(pv, prevUrl);
     });
+
+    // Section labels → master numbering: "STAGE 03 // X" → "STAGE 08 // X", "05 // X" → "10 // X".
+    var labels = document.querySelectorAll('.top .sec, header.executive-top-nav span, #mastKicker');
+    labels.forEach(function (el) {
+      if (el.children.length) return;
+      var t = el.textContent;
+      var r = t.replace(/^(\s*(?:stage\s+)?)\d{1,2}(\s*(?:\/\/|\u00a0\/\/))/i, function (_, a, b) { return a + NN + b; });
+      if (r !== t) el.textContent = r;
+    });
+    var mk = document.getElementById('mastKicker');
+    if (mk && /stage\s+\d{1,2}/i.test(mk.innerHTML)) mk.innerHTML = mk.innerHTML.replace(/(stage\s+)\d{1,2}/i, '$1' + NN);
 
     // Home / "All slides" links → master index.
     document.querySelectorAll('a[href]').forEach(function (a) {
@@ -80,39 +140,14 @@
       if (abs === INDEX || abs === new URL('cmd_meeting/deck/index.html', ROOT).href) a.setAttribute('href', INDEX);
     });
 
-    // CMD slides read body[data-prev|next] in their own key handler; keep them consistent.
     if (document.body) {
       if (prevUrl) document.body.setAttribute('data-prev', prevUrl); else document.body.removeAttribute('data-prev');
       if (nextUrl) document.body.setAttribute('data-next', nextUrl); else document.body.removeAttribute('data-next');
     }
-
-    if (!hasVisibleNext && document.body && !document.getElementById('mnav-pager')) addPager();
+    addBar();
   }
 
-  function addPager() {
-    var bar = document.createElement('div');
-    bar.id = 'mnav-pager';
-    bar.setAttribute('style', 'position:fixed;right:18px;bottom:16px;z-index:99999;display:flex;align-items:center;gap:6px;' +
-      'font:600 12px/1 ui-monospace,Menlo,monospace;background:rgba(15,23,42,.55);color:#fff;padding:6px 8px;border-radius:999px;' +
-      'backdrop-filter:blur(8px);opacity:.35;transition:opacity .2s;');
-    bar.onmouseenter = function () { bar.style.opacity = '1'; };
-    bar.onmouseleave = function () { bar.style.opacity = '.35'; };
-    function btn(label, url, title) {
-      var a = document.createElement(url ? 'a' : 'span');
-      a.textContent = label; a.title = title;
-      a.setAttribute('style', 'color:#fff;text-decoration:none;padding:2px 8px;border-radius:999px;' + (url ? 'cursor:pointer;' : 'opacity:.3;'));
-      if (url) a.href = url;
-      return a;
-    }
-    var home = btn('☰', INDEX, 'All slides');
-    var count = document.createElement('span'); count.textContent = countText;
-    bar.appendChild(home);
-    bar.appendChild(btn('‹', prevUrl, 'Previous slide'));
-    bar.appendChild(count);
-    bar.appendChild(btn('›', nextUrl, 'Next slide'));
-    document.body.appendChild(bar);
-  }
-
+  // ── 4. Keyboard ────────────────────────────────────────────────────────────
   window.addEventListener('keydown', function (e) {
     var tg = e.target, tn = tg && tg.tagName;
     if (tn === 'INPUT' || tn === 'TEXTAREA' || tn === 'SELECT' || (tg && tg.isContentEditable)) return;
